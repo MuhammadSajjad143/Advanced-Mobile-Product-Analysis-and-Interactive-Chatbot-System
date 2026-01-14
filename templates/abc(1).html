@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Dashboard</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        h1 {
+            color: #4285f4;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #333;
+            margin-right: 10px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        input[type="submit"] {
+            padding: 8px 16px;
+            background-color: #4285f4;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #dashboard {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        span {
+            font-weight: bold;
+            color: #4285f4;
+        }
+
+        h2 {
+            color: #4285f4;
+            margin-top: 20px;
+        }
+
+        .product-link {
+            display: block;
+            margin: 10px 0;
+            padding: 8px;
+            background-color: #4285f4;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .product-link:hover {
+            background-color: #3c72c4;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chatbot Dashboard</h1>
+
+    <form action="#" method="POST">
+        <label for="query">Query Data (Chatbot):</label>
+        <input type="text" id="query" name="query" placeholder="Type your query here">
+        <input type="submit" name="Submit" value="Submit">
+    </form>
+
+    <div id="dashboard">
+        <p>Total number of listings: <span id="totalListings">{{ totalListings }}</span></p>
+        <p>Average ratings of products:<span id="averagePrice">{{ averageRatings }}{{ avprice }}</span></p>
+        <p>Average product price: PKR <span id="averagePrice">{{ avprice }}</span></p>
+        <p>Average review count per product: <span id="averageReviews">{{ averageReviews }}</span></p>
+        <p>Total number of questions asked: <span id="totalQuestions">{{ totalQuestions }}</span></p>
+
+        <h2>Top 5 Products</h2>
+        <div id="topProducts">
+            {% for product in topProducts %}
+                <a href="#" class="product-link" onclick="openProduct('{{ product }}')">{{ product }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function openProduct(product) {
+            // Add logic to open the respective product URL (placeholder for demonstration)
+            alert('Opening product: ' + product);
+        }
+    </script>
+</body>
+</html>
